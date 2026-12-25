@@ -1,4 +1,4 @@
-FROM golang:1.25-alpine AS builder
+FROM golang:1.27-alpine AS builder
 
 RUN apk add --no-cache gcc musl-dev
 
@@ -9,7 +9,7 @@ RUN go mod download
 COPY . .
 RUN go build -o /syncer ./cmd/syncer
 
-FROM alpine:3.20
+FROM alpine:3.24
 
 RUN apk add --no-cache ca-certificates sqlite-libs
 
